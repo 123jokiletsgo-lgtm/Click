@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reaction Speed Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    #box {
+      width: 200px;
+      height: 200px;
+      background: red;
+      margin: 50px auto;
+      line-height: 200px;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 20px;
+      transition: 0.2s;
+    }
+
+    #info {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>⚡ Reaction Speed Game</h1>
+<p>Klik box kalu lah jadi ijo!</p>
+
+<div id="box">pencet start yg di bawah</div>
+
+<div id="info">Klik Start dulu</div>
+
+<button onclick="startGame()">tombol start</button>
+
+<script>
+let startTime;
+let timeout;
+
+function startGame() {
+  let box = document.getElementById("box");
+  let info = document.getElementById("info");
+
+  box.style.background = "red";
+  box.innerHTML = "SABAR...";
+  info.innerHTML = "Tunggu warna jadi hijau...";
+
+  let randomTime = Math.random() * 3000 + 2000;
+
+  timeout = setTimeout(() => {
+    box.style.background = "green";
+    box.innerHTML = "CLICK!";
+    startTime = Date.now();
+  }, randomTime);
+}
+
+document.getElementById("box").onclick = function() {
+  let box = document.getElementById("box");
+  let info = document.getElementById("info");
+
+  if (box.style.background === "green") {
+    let reactionTime = Date.now() - startTime;
+    info.innerHTML = "⚡ Speed kau: " + reactionTime + " ms";
+    box.innerHTML = "RESTART";
+    box.style.background = "blue";
+  } else if (box.style.background === "red") {
+    clearTimeout(timeout);
+    info.innerHTML = "❌ Kepencet cepat nian!";
+    box.innerHTML = "START";
+  }
+};
+</script>
+
+</body>
+</html>
